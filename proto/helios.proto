@@ -1,0 +1,137 @@
+syntax = "proto3";
+
+package helios.v1;
+
+option go_package = "github.com/krishnaa03/helios/proto/heliospb";
+
+service KV {
+  rpc Get(GetRequest) returns (GetResponse);
+  rpc Range(RangeRequest) returns (RangeResponse);
+  rpc Put(PutRequest) returns (PutResponse);
+  rpc Delete(DeleteRequest) returns (DeleteResponse);
+  rpc Txn(TxnRequest) returns (TxnResponse);
+  rpc Status(StatusRequest) returns (StatusResponse);
+}
+
+message Session {
+  uint64 client_id = 1;
+  uint64 seq = 2;
+}
+
+message KeyValue {
+  bytes key = 1;
+  bytes value = 2;
+  uint64 mod_revision = 3;
+}
+
+message GetRequest {
+  bytes key = 1;
+  uint64 revision = 2;
+  bool serializable = 3;
+}
+
+message GetResponse {
+  KeyValue kv = 1;
+  bool found = 2;
+  uint64 revision = 3;
+}
+
+message RangeRequest {
+  bytes start = 1;
+  bytes end = 2;
+  uint64 revision = 3;
+  uint32 limit = 4;
+  bool serializable = 5;
+}
+
+message RangeResponse {
+  repeated KeyValue kvs = 1;
+  uint64 revision = 2;
+  bool more = 3;
+}
+
+message PutRequest {
+  Session session = 1;
+  bytes key = 2;
+  bytes value = 3;
+}
+
+message PutResponse {
+  uint64 revision = 1;
+}
+
+message DeleteRequest {
+  Session session = 1;
+  bytes key = 2;
+}
+
+message DeleteResponse {
+  uint64 revision = 1;
+  bool deleted = 2;
+}
+
+message Compare {
+  bytes key = 1;
+  oneof expect {
+    bytes value = 2;
+    uint64 mod_revision = 3;
+    bool absent = 4;
+  }
+}
+
+message Op {
+  oneof op {
+    PutRequest put = 1;
+    DeleteRequest delete = 2;
+    GetRequest get = 3;
+  }
+}
+
+message OpResult {
+  oneof result {
+    PutResponse put = 1;
+    DeleteResponse delete = 2;
+    GetResponse get = 3;
+  }
+}
+
+message TxnRequest {
+  Session session = 1;
+  repeated Compare compares = 2;
+  repeated Op success = 3;
+  repeated Op failure = 4;
+}
+
+message TxnResponse {
+  bool succeeded = 1;
+  uint64 revision = 2;
+  repeated OpResult results = 3;
+}
+
+message StatusRequest {}
+
+message StatusResponse {
+  string id = 1;
+  string state = 2;
+  string leader_id = 3;
+  string leader_addr = 4;
+  uint64 term = 5;
+  uint64 applied_index = 6;
+  uint64 commit_index = 7;
+}
+
+message Command {
+  oneof op {
+    PutRequest put = 1;
+    DeleteRequest delete = 2;
+    TxnRequest txn = 3;
+  }
+}
+
+message CommandResult {
+  oneof result {
+    PutResponse put = 1;
+    DeleteResponse delete = 2;
+    TxnResponse txn = 3;
+  }
+}
