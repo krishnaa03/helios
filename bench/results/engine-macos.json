@@ -1,0 +1,537 @@
+{
+  "benchmark": "engine",
+  "machine": {
+    "os": "darwin",
+    "arch": "arm64",
+    "cpus": 8,
+    "kernel": "27.2.0",
+    "go": "go1.27.3"
+  },
+  "medians": [
+    {
+      "writers": 16,
+      "writes_per_second": {
+        "bbolt-batch": 721.826,
+        "bbolt-update": 110.518,
+        "helios-lsm": 1809.35
+      },
+      "lsm_vs_bbolt_batch": 2.507,
+      "lsm_vs_bbolt_update": 16.372,
+      "lsm_fsyncs_per_second": 225.787
+    },
+    {
+      "writers": 64,
+      "writes_per_second": {
+        "bbolt-batch": 2572.377,
+        "bbolt-update": 110.352,
+        "helios-lsm": 7048.609
+      },
+      "lsm_vs_bbolt_batch": 2.74,
+      "lsm_vs_bbolt_update": 63.874,
+      "lsm_fsyncs_per_second": 216.184
+    },
+    {
+      "writers": 256,
+      "writes_per_second": {
+        "bbolt-batch": 8990.607,
+        "bbolt-update": 110.035,
+        "helios-lsm": 29516.685
+      },
+      "lsm_vs_bbolt_batch": 3.283,
+      "lsm_vs_bbolt_update": 268.248,
+      "lsm_fsyncs_per_second": 182.018
+    }
+  ],
+  "recorded_at": "2026-12-07T19:00:33Z",
+  "runs": [
+    {
+      "engine": "helios-lsm",
+      "writers": 16,
+      "run": 1,
+      "ops": 17729,
+      "seconds": 10.006,
+      "writes_per_second": 1771.808,
+      "fsyncs": 2214,
+      "latency_ms": {
+        "samples": 17729,
+        "mean": 9.024,
+        "p50": 8.817,
+        "p95": 12.087,
+        "p99": 15.697,
+        "p999": 22.234,
+        "max": 42.766
+      }
+    },
+    {
+      "engine": "bbolt-batch",
+      "writers": 16,
+      "run": 1,
+      "ops": 7280,
+      "seconds": 10.022,
+      "writes_per_second": 726.389,
+      "fsyncs": 455,
+      "latency_ms": {
+        "samples": 7280,
+        "mean": 22.023,
+        "p50": 21.961,
+        "p95": 25.184,
+        "p99": 28.983,
+        "p999": 30.622,
+        "max": 30.636
+      }
+    },
+    {
+      "engine": "bbolt-update",
+      "writers": 16,
+      "run": 1,
+      "ops": 1120,
+      "seconds": 10.134,
+      "writes_per_second": 110.518,
+      "fsyncs": 1120,
+      "latency_ms": {
+        "samples": 1120,
+        "mean": 143.892,
+        "p50": 144.126,
+        "p95": 158.954,
+        "p99": 163.917,
+        "p999": 172.905,
+        "max": 173.071
+      }
+    },
+    {
+      "engine": "helios-lsm",
+      "writers": 16,
+      "run": 2,
+      "ops": 18102,
+      "seconds": 10.005,
+      "writes_per_second": 1809.35,
+      "fsyncs": 2259,
+      "latency_ms": {
+        "samples": 18102,
+        "mean": 8.839,
+        "p50": 8.175,
+        "p95": 12.087,
+        "p99": 18.049,
+        "p999": 35.207,
+        "max": 45.308
+      }
+    },
+    {
+      "engine": "bbolt-batch",
+      "writers": 16,
+      "run": 2,
+      "ops": 7232,
+      "seconds": 10.019,
+      "writes_per_second": 721.826,
+      "fsyncs": 452,
+      "latency_ms": {
+        "samples": 7232,
+        "mean": 22.162,
+        "p50": 21.989,
+        "p95": 25.351,
+        "p99": 29.485,
+        "p999": 35.311,
+        "max": 35.339
+      }
+    },
+    {
+      "engine": "bbolt-update",
+      "writers": 16,
+      "run": 2,
+      "ops": 1125,
+      "seconds": 10.126,
+      "writes_per_second": 111.101,
+      "fsyncs": 1125,
+      "latency_ms": {
+        "samples": 1125,
+        "mean": 143.167,
+        "p50": 143.199,
+        "p95": 156.242,
+        "p99": 161.426,
+        "p999": 163.977,
+        "max": 168.931
+      }
+    },
+    {
+      "engine": "helios-lsm",
+      "writers": 16,
+      "run": 3,
+      "ops": 18425,
+      "seconds": 10.006,
+      "writes_per_second": 1841.322,
+      "fsyncs": 2303,
+      "latency_ms": {
+        "samples": 18425,
+        "mean": 8.682,
+        "p50": 8.138,
+        "p95": 11.095,
+        "p99": 14.177,
+        "p999": 26.423,
+        "max": 40.049
+      }
+    },
+    {
+      "engine": "bbolt-batch",
+      "writers": 16,
+      "run": 3,
+      "ops": 7200,
+      "seconds": 10.005,
+      "writes_per_second": 719.628,
+      "fsyncs": 450,
+      "latency_ms": {
+        "samples": 7200,
+        "mean": 22.229,
+        "p50": 21.981,
+        "p95": 25.981,
+        "p99": 30.031,
+        "p999": 35.515,
+        "max": 35.538
+      }
+    },
+    {
+      "engine": "bbolt-update",
+      "writers": 16,
+      "run": 3,
+      "ops": 1118,
+      "seconds": 10.128,
+      "writes_per_second": 110.383,
+      "fsyncs": 1118,
+      "latency_ms": {
+        "samples": 1118,
+        "mean": 144.022,
+        "p50": 144.292,
+        "p95": 161.89,
+        "p99": 169.645,
+        "p999": 194.964,
+        "max": 195.592
+      }
+    },
+    {
+      "engine": "helios-lsm",
+      "writers": 64,
+      "run": 1,
+      "ops": 70547,
+      "seconds": 10.009,
+      "writes_per_second": 7048.609,
+      "fsyncs": 2171,
+      "latency_ms": {
+        "samples": 70547,
+        "mean": 9.075,
+        "p50": 8.929,
+        "p95": 12.11,
+        "p99": 16.128,
+        "p999": 28.441,
+        "max": 33.384
+      }
+    },
+    {
+      "engine": "bbolt-batch",
+      "writers": 64,
+      "run": 1,
+      "ops": 25408,
+      "seconds": 10.039,
+      "writes_per_second": 2530.921,
+      "fsyncs": 397,
+      "latency_ms": {
+        "samples": 25408,
+        "mean": 25.28,
+        "p50": 24.984,
+        "p95": 31.775,
+        "p99": 36.164,
+        "p999": 39.998,
+        "max": 40.03
+      }
+    },
+    {
+      "engine": "bbolt-update",
+      "writers": 64,
+      "run": 1,
+      "ops": 1164,
+      "seconds": 10.612,
+      "writes_per_second": 109.688,
+      "fsyncs": 1164,
+      "latency_ms": {
+        "samples": 1164,
+        "mean": 566.66,
+        "p50": 577.755,
+        "p95": 606.928,
+        "p99": 670.002,
+        "p999": 688.601,
+        "max": 696.52
+      }
+    },
+    {
+      "engine": "helios-lsm",
+      "writers": 64,
+      "run": 2,
+      "ops": 70907,
+      "seconds": 10.01,
+      "writes_per_second": 7083.677,
+      "fsyncs": 2164,
+      "latency_ms": {
+        "samples": 70907,
+        "mean": 9.026,
+        "p50": 8.925,
+        "p95": 12.279,
+        "p99": 16.583,
+        "p999": 25.759,
+        "max": 32.975
+      }
+    },
+    {
+      "engine": "bbolt-batch",
+      "writers": 64,
+      "run": 2,
+      "ops": 25792,
+      "seconds": 10.027,
+      "writes_per_second": 2572.377,
+      "fsyncs": 403,
+      "latency_ms": {
+        "samples": 25792,
+        "mean": 24.873,
+        "p50": 24.909,
+        "p95": 29.007,
+        "p99": 35.112,
+        "p999": 39.823,
+        "max": 39.838
+      }
+    },
+    {
+      "engine": "bbolt-update",
+      "writers": 64,
+      "run": 2,
+      "ops": 1173,
+      "seconds": 10.591,
+      "writes_per_second": 110.756,
+      "fsyncs": 1173,
+      "latency_ms": {
+        "samples": 1173,
+        "mean": 561.811,
+        "p50": 575.101,
+        "p95": 617.051,
+        "p99": 638.082,
+        "p999": 649.734,
+        "max": 651.185
+      }
+    },
+    {
+      "engine": "helios-lsm",
+      "writers": 64,
+      "run": 3,
+      "ops": 70456,
+      "seconds": 10.009,
+      "writes_per_second": 7039.429,
+      "fsyncs": 2135,
+      "latency_ms": {
+        "samples": 70456,
+        "mean": 9.087,
+        "p50": 8.906,
+        "p95": 12.823,
+        "p99": 18.316,
+        "p999": 29.78,
+        "max": 33.821
+      }
+    },
+    {
+      "engine": "bbolt-batch",
+      "writers": 64,
+      "run": 3,
+      "ops": 25984,
+      "seconds": 10.005,
+      "writes_per_second": 2597.074,
+      "fsyncs": 406,
+      "latency_ms": {
+        "samples": 25984,
+        "mean": 24.637,
+        "p50": 24.869,
+        "p95": 28.073,
+        "p99": 33.027,
+        "p999": 37.059,
+        "max": 37.083
+      }
+    },
+    {
+      "engine": "bbolt-update",
+      "writers": 64,
+      "run": 3,
+      "ops": 1163,
+      "seconds": 10.539,
+      "writes_per_second": 110.352,
+      "fsyncs": 1163,
+      "latency_ms": {
+        "samples": 1163,
+        "mean": 564.627,
+        "p50": 580.984,
+        "p95": 607.954,
+        "p99": 610.472,
+        "p999": 611.943,
+        "max": 612.523
+      }
+    },
+    {
+      "engine": "helios-lsm",
+      "writers": 256,
+      "run": 1,
+      "ops": 296957,
+      "seconds": 10.005,
+      "writes_per_second": 29681.003,
+      "fsyncs": 1826,
+      "latency_ms": {
+        "samples": 296957,
+        "mean": 8.622,
+        "p50": 8.677,
+        "p95": 12.603,
+        "p99": 22.838,
+        "p999": 32.258,
+        "max": 34.217
+      }
+    },
+    {
+      "engine": "bbolt-batch",
+      "writers": 256,
+      "run": 1,
+      "ops": 90112,
+      "seconds": 10.023,
+      "writes_per_second": 8990.607,
+      "fsyncs": 352,
+      "latency_ms": {
+        "samples": 90112,
+        "mean": 28.466,
+        "p50": 28.134,
+        "p95": 34.146,
+        "p99": 39.96,
+        "p999": 49.552,
+        "max": 49.746
+      }
+    },
+    {
+      "engine": "bbolt-update",
+      "writers": 256,
+      "run": 1,
+      "ops": 1357,
+      "seconds": 12.283,
+      "writes_per_second": 110.478,
+      "fsyncs": 1357,
+      "latency_ms": {
+        "samples": 1357,
+        "mean": 2102.271,
+        "p50": 2310.017,
+        "p95": 2365.929,
+        "p99": 2374.543,
+        "p999": 2381.46,
+        "max": 2381.974
+      }
+    },
+    {
+      "engine": "helios-lsm",
+      "writers": 256,
+      "run": 2,
+      "ops": 295462,
+      "seconds": 10.01,
+      "writes_per_second": 29516.685,
+      "fsyncs": 1822,
+      "latency_ms": {
+        "samples": 295462,
+        "mean": 8.666,
+        "p50": 8.676,
+        "p95": 13.039,
+        "p99": 22.277,
+        "p999": 29.062,
+        "max": 31.666
+      }
+    },
+    {
+      "engine": "bbolt-batch",
+      "writers": 256,
+      "run": 2,
+      "ops": 89344,
+      "seconds": 10.01,
+      "writes_per_second": 8925.2,
+      "fsyncs": 349,
+      "latency_ms": {
+        "samples": 89344,
+        "mean": 28.675,
+        "p50": 28.74,
+        "p95": 34.138,
+        "p99": 39.127,
+        "p999": 40.127,
+        "max": 40.39
+      }
+    },
+    {
+      "engine": "bbolt-update",
+      "writers": 256,
+      "run": 2,
+      "ops": 1271,
+      "seconds": 12.452,
+      "writes_per_second": 102.07,
+      "fsyncs": 1271,
+      "latency_ms": {
+        "samples": 1271,
+        "mean": 2265.1,
+        "p50": 2472.729,
+        "p95": 2591.321,
+        "p99": 2600.344,
+        "p999": 2602.474,
+        "max": 2607.066
+      }
+    },
+    {
+      "engine": "helios-lsm",
+      "writers": 256,
+      "run": 3,
+      "ops": 269597,
+      "seconds": 10.007,
+      "writes_per_second": 26940.793,
+      "fsyncs": 1652,
+      "latency_ms": {
+        "samples": 269597,
+        "mean": 9.496,
+        "p50": 9.647,
+        "p95": 14.45,
+        "p99": 23.502,
+        "p999": 36.385,
+        "max": 45.25
+      }
+    },
+    {
+      "engine": "bbolt-batch",
+      "writers": 256,
+      "run": 3,
+      "ops": 90368,
+      "seconds": 10.026,
+      "writes_per_second": 9013.468,
+      "fsyncs": 353,
+      "latency_ms": {
+        "samples": 90368,
+        "mean": 28.394,
+        "p50": 28.127,
+        "p95": 33.214,
+        "p99": 39.808,
+        "p999": 41.127,
+        "max": 41.284
+      }
+    },
+    {
+      "engine": "bbolt-update",
+      "writers": 256,
+      "run": 3,
+      "ops": 1362,
+      "seconds": 12.378,
+      "writes_per_second": 110.035,
+      "fsyncs": 1362,
+      "latency_ms": {
+        "samples": 1362,
+        "mean": 2102.295,
+        "p50": 2326.941,
+        "p95": 2377.06,
+        "p99": 2387.648,
+        "p999": 2390.915,
+        "max": 2392.628
+      }
+    }
+  ],
+  "seconds_per_run": 10,
+  "value_bytes": 100,
+  "workload": "durable single-key puts (fsync before acknowledging), uniformly random 16-byte keys, empty store at the start of each run"
+}

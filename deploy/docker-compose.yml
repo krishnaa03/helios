@@ -1,0 +1,80 @@
+name: helios
+
+x-peers: &peers n1=helios1:7000=helios1:9000,n2=helios2:7000=helios2:9000,n3=helios3:7000=helios3:9000,n4=helios4:7000=helios4:9000,n5=helios5:7000=helios5:9000
+
+x-node: &node
+  image: helios:local
+  build:
+    context: ..
+    dockerfile: deploy/Dockerfile
+    additional_contexts:
+      certs: ./certs
+  ulimits:
+    nofile: { soft: 65536, hard: 65536 }
+  healthcheck:
+    test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1:9100/healthz"]
+    interval: 2s
+    retries: 30
+
+services:
+  helios1:
+    <<: *node
+    container_name: helios1
+    environment: { HELIOS_PROFILE: "${HELIOS_PROFILE:-}" }
+    command: ["helios", "-id", "n1", "-raft", "helios1:7000", "-dir", "/data", "-heartbeat", "${HELIOS_HEARTBEAT:-200ms}", "-peers", *peers]
+    ports: ["9001:9000"]
+    networks: { helios-net: { ipv4_address: 172.28.0.11 } }
+  helios2:
+    <<: *node
+    container_name: helios2
+    environment: { HELIOS_PROFILE: "${HELIOS_PROFILE:-}" }
+    command: ["helios", "-id", "n2", "-raft", "helios2:7000", "-dir", "/data", "-heartbeat", "${HELIOS_HEARTBEAT:-200ms}", "-peers", *peers]
+    ports: ["9002:9000"]
+    networks: { helios-net: { ipv4_address: 172.28.0.12 } }
+  helios3:
+    <<: *node
+    container_name: helios3
+    environment: { HELIOS_PROFILE: "${HELIOS_PROFILE:-}" }
+    command: ["helios", "-id", "n3", "-raft", "helios3:7000", "-dir", "/data", "-heartbeat", "${HELIOS_HEARTBEAT:-200ms}", "-peers", *peers]
+    ports: ["9003:9000"]
+    networks: { helios-net: { ipv4_address: 172.28.0.13 } }
+  helios4:
+    <<: *node
+    container_name: helios4
+    environment: { HELIOS_PROFILE: "${HELIOS_PROFILE:-}" }
+    command: ["helios", "-id", "n4", "-raft", "helios4:7000", "-dir", "/data", "-heartbeat", "${HELIOS_HEARTBEAT:-200ms}", "-peers", *peers]
+    ports: ["9004:9000"]
+    networks: { helios-net: { ipv4_address: 172.28.0.14 } }
+  helios5:
+    <<: *node
+    container_name: helios5
+    environment: { HELIOS_PROFILE: "${HELIOS_PROFILE:-}" }
+    command: ["helios", "-id", "n5", "-raft", "helios5:7000", "-dir", "/data", "-heartbeat", "${HELIOS_HEARTBEAT:-200ms}", "-peers", *peers]
+    ports: ["9005:9000"]
+    networks: { helios-net: { ipv4_address: 172.28.0.15 } }
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    volumes: ["./prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    ports: ["9090:9090"]
+    networks: { helios-net: { ipv4_address: 172.28.0.30 } }
+
+  bench:
+    image: helios:local
+    profiles: [bench]
+    environment:
+      HELIOS_ADDRS: helios1:9000,helios2:9000,helios3:9000,helios4:9000,helios5:9000
+      HELIOS_HEARTBEAT: ${HELIOS_HEARTBEAT:-200ms}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ../bench/results:/results
+    ulimits:
+      nofile: { soft: 65536, hard: 65536 }
+    networks: { helios-net: { ipv4_address: 172.28.0.20 } }
+
+networks:
+  helios-net:
+    name: helios-net
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24

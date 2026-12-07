@@ -1,0 +1,196 @@
+{
+  "acknowledged": 20863,
+  "benchmark": "failover",
+  "election_ms": {
+    "samples": 20,
+    "mean": 226.094,
+    "p50": 232.595,
+    "p95": 390.606,
+    "p99": 390.606,
+    "p999": 390.606,
+    "max": 390.606
+  },
+  "heartbeat_timeout": "200ms",
+  "lost_after_restart": 0,
+  "machine": {
+    "os": "linux",
+    "arch": "arm64",
+    "cpus": 8,
+    "memory_gb": "7.8",
+    "kernel": "6.12.76-linuxkit",
+    "go": "go1.26.11"
+  },
+  "recorded_at": "2026-12-07T19:50:12Z",
+  "rounds": [
+    {
+      "round": 1,
+      "killed": "n4",
+      "new_leader": "n1",
+      "election_ms": 189.116,
+      "write_outage_ms": 238.375,
+      "rejoin_catch_up_ms": 1027.713
+    },
+    {
+      "round": 2,
+      "killed": "n1",
+      "new_leader": "n5",
+      "election_ms": 192.346,
+      "write_outage_ms": 195.78,
+      "rejoin_catch_up_ms": 1600.006
+    },
+    {
+      "round": 3,
+      "killed": "n5",
+      "new_leader": "n2",
+      "election_ms": 390.606,
+      "write_outage_ms": 405.404,
+      "rejoin_catch_up_ms": 1093.779
+    },
+    {
+      "round": 4,
+      "killed": "n2",
+      "new_leader": "n5",
+      "election_ms": 82.413,
+      "write_outage_ms": 183.073,
+      "rejoin_catch_up_ms": 1049.133
+    },
+    {
+      "round": 5,
+      "killed": "n5",
+      "new_leader": "n2",
+      "election_ms": 240.914,
+      "write_outage_ms": 253.989,
+      "rejoin_catch_up_ms": 1304.967
+    },
+    {
+      "round": 6,
+      "killed": "n2",
+      "new_leader": "n3",
+      "election_ms": 188.031,
+      "write_outage_ms": 204.76,
+      "rejoin_catch_up_ms": 1152.796
+    },
+    {
+      "round": 7,
+      "killed": "n3",
+      "new_leader": "n4",
+      "election_ms": 161.279,
+      "write_outage_ms": 173.202,
+      "rejoin_catch_up_ms": 1031.054
+    },
+    {
+      "round": 8,
+      "killed": "n4",
+      "new_leader": "n5",
+      "election_ms": 232.044,
+      "write_outage_ms": 251.523,
+      "rejoin_catch_up_ms": 1153.718
+    },
+    {
+      "round": 9,
+      "killed": "n5",
+      "new_leader": "n2",
+      "election_ms": 318.427,
+      "write_outage_ms": 385.63,
+      "rejoin_catch_up_ms": 915.612
+    },
+    {
+      "round": 10,
+      "killed": "n2",
+      "new_leader": "n5",
+      "election_ms": 262.49,
+      "write_outage_ms": 294.106,
+      "rejoin_catch_up_ms": 890.543
+    },
+    {
+      "round": 11,
+      "killed": "n5",
+      "new_leader": "n2",
+      "election_ms": 318.4,
+      "write_outage_ms": 362.736,
+      "rejoin_catch_up_ms": 936.484
+    },
+    {
+      "round": 12,
+      "killed": "n2",
+      "new_leader": "n1",
+      "election_ms": 142.613,
+      "write_outage_ms": 188.363,
+      "rejoin_catch_up_ms": 1536.047
+    },
+    {
+      "round": 13,
+      "killed": "n1",
+      "new_leader": "n2",
+      "election_ms": 237.411,
+      "write_outage_ms": 313.563,
+      "rejoin_catch_up_ms": 1536.497
+    },
+    {
+      "round": 14,
+      "killed": "n2",
+      "new_leader": "n1",
+      "election_ms": 175.275,
+      "write_outage_ms": 188.52,
+      "rejoin_catch_up_ms": 1185.906
+    },
+    {
+      "round": 15,
+      "killed": "n1",
+      "new_leader": "n4",
+      "election_ms": 259.493,
+      "write_outage_ms": 288.012,
+      "rejoin_catch_up_ms": 1068.966
+    },
+    {
+      "round": 16,
+      "killed": "n4",
+      "new_leader": "n2",
+      "election_ms": 232.595,
+      "write_outage_ms": 316.237,
+      "rejoin_catch_up_ms": 975.153
+    },
+    {
+      "round": 17,
+      "killed": "n2",
+      "new_leader": "n5",
+      "election_ms": 212.115,
+      "write_outage_ms": 283.077,
+      "rejoin_catch_up_ms": 1348.886
+    },
+    {
+      "round": 18,
+      "killed": "n5",
+      "new_leader": "n4",
+      "election_ms": 258.004,
+      "write_outage_ms": 296.633,
+      "rejoin_catch_up_ms": 1083.793
+    },
+    {
+      "round": 19,
+      "killed": "n4",
+      "new_leader": "n1",
+      "election_ms": 237.339,
+      "write_outage_ms": 277.303,
+      "rejoin_catch_up_ms": 1345.685
+    },
+    {
+      "round": 20,
+      "killed": "n1",
+      "new_leader": "n4",
+      "election_ms": 190.97,
+      "write_outage_ms": 192.997,
+      "rejoin_catch_up_ms": 1460.739
+    }
+  ],
+  "setup": "5-node cluster in Docker; each round SIGKILLs the current leader while one client writes sequentially, then restarts it and waits for it to catch up",
+  "write_outage_ms": {
+    "samples": 20,
+    "mean": 264.664,
+    "p50": 277.303,
+    "p95": 405.404,
+    "p99": 405.404,
+    "p999": 405.404,
+    "max": 405.404
+  }
+}
